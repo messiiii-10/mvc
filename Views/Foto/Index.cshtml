@@ -1,0 +1,50 @@
+@model List<mvc.Models.Foto>
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4"> Foto Galeri</h2>
+
+    <div class="card shadow p-4 mb-5">
+        <form asp-action="Ekle" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label">Fotoğraf Seç</label>
+                <input type="file" name="file" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Açıklama</label>
+                <input type="text" name="description" class="form-control" placeholder="Açıklama gir..." />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Yükle</button>
+        </form>
+    </div>
+
+    <div class="row">
+        @foreach (var foto in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <img src="@foto.Url" class="card-img-top" style="height:250px; object-fit:cover;" />
+
+                    <div class="card-body text-center">
+                        <p class="card-text">@foto.Description</p>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@foto.Id"
+                           class="btn btn-warning btn-sm me-2">
+                            Düzenle
+                        </a>
+
+                        <a asp-action="Sil"
+                           asp-route-id="@foto.Id"
+                           class="btn btn-danger btn-sm">
+                            Sil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>

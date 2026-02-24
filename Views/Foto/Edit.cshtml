@@ -1,0 +1,27 @@
+<div class="container mt-5">
+    <h2>✏️ Foto Düzenle</h2>
+
+    <div class="card p-4 shadow">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" name="id" value="@Model.Id" />
+
+            <div class="mb-3">
+                <label>Mevcut Foto</label><br />
+                <img src="@Model.Url" width="200" class="mb-3" />
+            </div>
+
+            <div class="mb-3">
+                <label>Yeni Foto (isteğe bağlı)</label>
+                <input type="file" name="file" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label>Açıklama</label>
+                <input type="text" name="description" value="@Model.Description" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Kaydet</button>
+        </form>
+    </div>
+</div>
